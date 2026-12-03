@@ -1,0 +1,60 @@
+import {
+  Baby,
+  BookMarked,
+  BookOpen,
+  Briefcase,
+  Check,
+  Circle,
+  Clock,
+  Coins,
+  CreditCard,
+  Droplets,
+  Eye,
+  GraduationCap,
+  Handshake,
+  Heart,
+  HeartHandshake,
+  HeartPulse,
+  House,
+  LayoutGrid,
+  PackageOpen,
+  ShoppingBasket,
+  Sprout,
+  Target,
+  Users,
+  Wheat,
+  type LucideIcon,
+} from "lucide-react";
+
+// Maps the CMS icon names (Flaticon "uicons") to Lucide equivalents.
+const map: Record<string, LucideIcon> = {
+  "fi-sr-child-head": Baby,
+  "fi-sr-heart-rate": HeartPulse,
+  "fi-sr-plate-wheat": Wheat,
+  "fi-sr-book-open-cover": BookOpen,
+  "fi-sr-book-quran": BookMarked,
+  "fi-sr-home": House,
+  "fi-sr-raindrops": Droplets,
+  "fi-sr-users": Users,
+  "fi-sr-seedling": Sprout,
+  "fi-sr-coins": Coins,
+  "fi-rr-coins": Coins,
+  "fi-sr-bullseye-arrow": Target,
+  "fi-sr-eye": Eye,
+  "fi-sr-hands-heart": HeartHandshake,
+  "fi-sr-handshake": Handshake,
+  "fi-sr-heart": Heart,
+  "fi-sr-graduation-cap": GraduationCap,
+  "fi-sr-basket-shopping-simple": ShoppingBasket,
+  "fi-sr-briefcase": Briefcase,
+  "fi-sr-clock": Clock,
+  "fi-rr-box-heart": PackageOpen,
+  "fi-rr-check": Check,
+  "fi-rr-credit-card": CreditCard,
+  all: LayoutGrid,
+};
+
+export function Icon({ name, className = "h-6 w-6" }: { name?: string; className?: string }) {
+  const Cmp = (name && map[name]) || Circle;
+  return <Cmp className={className} aria-hidden />;
+}

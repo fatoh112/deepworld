@@ -1,0 +1,31 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Same proxy that vite.config.ts provides in development.
+[[redirects]]
+  from = "/api/*"
+  to = "https://el-ehsan.org/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/storage/*"
+  to = "https://el-ehsan.org/storage/:splat"
+  status = 200
+  force = true
+
+# Single-page app: every other address serves the app.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Preview site: keep it out of search engines. Remove at the real launch.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
